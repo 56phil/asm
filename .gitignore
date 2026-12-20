@@ -1,0 +1,7 @@
+# Build artifacts
+*.o
+*.out
+
+# Extensionless executables produced by as/ld
+/hello
+/linux-hello
