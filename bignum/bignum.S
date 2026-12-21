@@ -534,7 +534,8 @@ SYM(bn_to_dec):                        // x0 = a -> x0 = char* (malloc'd, NUL-te
 .Ltd_done:
         mov     x0, x23
         bl      SYM(bn_free)           // free final q (len 0)
-        strb    wzr, [x20, x22]        // NUL just before the first digit
+        sub     x0, x21, #1            // size-1: one past the highest digit
+        strb    wzr, [x20, x0]         // NUL-terminate after the digits
         add     x0, x20, x22           // string starts at buf + pos + 1
         add     x0, x0, #1
         b       .Ltd_ret

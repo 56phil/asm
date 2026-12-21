@@ -112,6 +112,14 @@ clang -o bignum/mr bignum/bignum.S bignum/mr.S
 ./bignum/mr 18446744073709551615     # composite
 ```
 
+The `bignum/gcd.S` demo prints gcd(a, b) for two integers from argv[1] and
+argv[2], using the Euclidean algorithm (repeated `bn_divmod`):
+
+```sh
+clang -o bignum/gcd bignum/bignum.S bignum/gcd.S
+./bignum/gcd 12 18        # 6
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
