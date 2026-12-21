@@ -340,6 +340,8 @@ SYM(bn_divmod):                        // x0 = a, x1 = b (b != 0) -> x0 = q, x1 
         ldr     x1, [x19]
         str     x1, [x0]               // q.len = alen
         bl      .Lstrip
+        mov     x0, x22
+        bl      .Lstrip                // normalize remainder (len 0 for zero)
 .Ldiv_out:
         mov     x0, x21                // q
         mov     x1, x22                // r

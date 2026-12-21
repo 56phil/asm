@@ -92,6 +92,15 @@ clang -o bignum/fibn bignum/bignum.S bignum/fibn.S
 ./bignum/fibn 100        # 354224848179261915075
 ```
 
+The `bignum/prime.S` demo tests an integer from argv[1] for primality by trial
+division (using `bn_mul` for `d*d`, `bn_cmp`, and `bn_divmod`), printing
+`prime` or `composite`:
+
+```sh
+clang -o bignum/prime bignum/bignum.S bignum/prime.S
+./bignum/prime 2147483647     # prime
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
