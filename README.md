@@ -120,6 +120,15 @@ clang -o bignum/gcd bignum/bignum.S bignum/gcd.S
 ./bignum/gcd 12 18        # 6
 ```
 
+The `bignum/binom.S` demo prints the binomial coefficient C(n,k) from
+argv[1], argv[2] using the multiplicative formula C(n,k)=∏(n−k+i)/i (exact at
+each step via `bn_mul` + `bn_divmod`):
+
+```sh
+clang -o bignum/binom bignum/bignum.S bignum/binom.S
+./bignum/binom 52 5       # 2598960
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
