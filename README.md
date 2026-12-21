@@ -137,6 +137,16 @@ clang -o bignum/factor bignum/bignum.S bignum/factor.S
 ./bignum/factor 600851475143    # 71 839 1471 6857
 ```
 
+For large numbers, `bignum/rho.S` uses Miller-Rabin + Pollard's rho (heuristic
+O(n^1/4) per split) instead of trial division, so it factors inputs with big
+prime factors that trial division cannot:
+
+```sh
+clang -o bignum/rho bignum/bignum.S bignum/rho.S
+./bignum/rho 170141183460469231731687303715884105727   # 2^127-1 (prime)
+./bignum/rho 1000000016000000063                         # 1000000007 1000000009
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
