@@ -69,6 +69,14 @@ gcc -o bignum/bignum_test bignum/bignum.S bignum/bignum_test.S
 ./bignum/bignum_test
 ```
 
+The `bignum/factorial.S` demo computes 100! by repeated `bn_mul` and prints it
+in decimal (158 digits):
+
+```sh
+clang -o bignum/factorial bignum/bignum.S bignum/factorial.S
+./bignum/factorial
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
