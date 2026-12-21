@@ -1,7 +1,8 @@
 # asm
 
-Minimal AArch64 assembly demos using raw syscalls — no libc. One demo per
-platform; both print `Hello, World!` and exit 0.
+Two minimal raw-syscall `Hello, World!` demos (no libc), plus an arbitrary-
+precision integer ("bignum") toolbox and demos built on it (the toolbox uses
+libc `malloc`/`free`).
 
 | File | Platform | Object format | Entry point | Syscall trap |
 |------|----------|---------------|-------------|--------------|
@@ -57,7 +58,7 @@ leading-zero limbs). The API (documented in the file header): `bn_alloc`,
 requires a nonzero divisor. Division is schoolbook bitwise long division —
 correct, not fast.
 
-Build and run the test suite (16 checks; exit code = number of failures):
+Build and run the test suite (20 checks; exit code = number of failures):
 
 ```sh
 # macOS
