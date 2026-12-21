@@ -192,6 +192,10 @@ SYM(main):
         TEST_CMP s_10, s_2, 1, ok_14, fl_14
         TEST_RT s_2e256, ok_15, fl_15
         TEST_RT s_0, ok_16, fl_16
+        TEST_DIVMOD s_264, s_264m1, s_1, s_1, ok_17, fl_17
+        TEST_CMP s_2_63, s_1, 1, ok_18, fl_18
+        TEST_ARITH T_SUB, s_264m1, s_2_63, s_2_63m1, ok_19, fl_19
+        TEST_ARITH T_SUB, s_264, s_2_63, s_2_63, ok_20, fl_20
 
         mov     x0, x19                // exit code = failures
         ldp     x23, x24, [sp, #48]
@@ -240,6 +244,14 @@ ok_15:   .asciz "ok 15 - round trip: 2^256 + 12345"
 fl_15:   .asciz "FAIL 15 - round trip: 2^256 + 12345"
 ok_16:   .asciz "ok 16 - round trip: 0"
 fl_16:   .asciz "FAIL 16 - round trip: 0"
+ok_17:   .asciz "ok 17 - divmod: 2^64 / (2^64-1) = 1 r 1 (top-bit divisor)"
+fl_17:   .asciz "FAIL 17 - divmod: 2^64 / (2^64-1) = 1 r 1 (top-bit divisor)"
+ok_18:   .asciz "ok 18 - cmp: 2^63 > 1 (top-bit limb)"
+fl_18:   .asciz "FAIL 18 - cmp: 2^63 > 1 (top-bit limb)"
+ok_19:   .asciz "ok 19 - sub: (2^64-1) - 2^63 (top-bit borrow)"
+fl_19:   .asciz "FAIL 19 - sub: (2^64-1) - 2^63 (top-bit borrow)"
+ok_20:   .asciz "ok 20 - sub: 2^64 - 2^63 = 2^63"
+fl_20:   .asciz "FAIL 20 - sub: 2^64 - 2^63 = 2^63"
 
 s_0:     .asciz "0"
 s_1:     .asciz "1"
@@ -264,3 +276,5 @@ s_mod:   .asciz "999999999"
 s_qn40:  .asciz "10000000010000000010000000010000"
 s_rn40:  .asciz "9999"
 s_2e256: .asciz "115792089237316195423570985008687907853269984665640564039457584007913129652281"
+s_2_63:  .asciz "9223372036854775808"
+s_2_63m1:.asciz "9223372036854775807"

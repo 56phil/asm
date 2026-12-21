@@ -151,7 +151,7 @@ SYM(bn_sub):                           // x0 = a, x1 = b -> x0 = a - b (requires
         sub     x12, x12, x9           // - borrow in
         str     x12, [x2, x8, lsl #3]
         cmp     x10, x11
-        csel    x12, xzr, x7, gt       // la > lb -> borrow 0; else tentative 1
+        csel    x12, xzr, x7, hi       // la > lb (unsigned) -> borrow 0; else tentative 1
         csel    x9, x9, x12, eq        // la == lb -> borrow in; else tentative
         add     x8, x8, #1
         b       .Lsub_main
@@ -162,7 +162,7 @@ SYM(bn_sub):                           // x0 = a, x1 = b -> x0 = a - b (requires
         sub     x12, x10, x9           // la - borrow in
         str     x12, [x2, x8, lsl #3]
         cmp     x10, x9
-        csel    x9, x7, xzr, lt        // la < borrow in -> borrow 1
+        csel    x9, x7, xzr, lo        // la < borrow in (unsigned) -> borrow 1
         add     x8, x8, #1
         b       .Lsub_tail
 .Lsub_done:
@@ -264,7 +264,7 @@ SYM(bn_cmp):                           // x0 = a, x1 = b -> x0 = -1 / 0 / 1 (nor
         ldr     x8, [x5, x6, lsl #3]
         cmp     x7, x8
         b.hi    .Lcmp_one
-        b.lt    .Lcmp_mone
+        b.lo    .Lcmp_mone             // unsigned lower (b.lt is signed and misfires)
         subs    x6, x6, #1             // C=0 on underflow (i was 0)
         b.cc    .Lcmp_eq               // all limbs equal => equal
         b       .Lcmp_loop
@@ -408,7 +408,7 @@ SYM(bn_divmod):                        // x0 = a, x1 = b (b != 0) -> x0 = q, x1 
         sub     x11, x11, x8           // - borrow in
         str     x11, [x4, x6, lsl #3]
         cmp     x9, x10
-        csel    x11, xzr, x7, gt       // lr > lb -> borrow 0; else tentative 1
+        csel    x11, xzr, x7, hi       // lr > lb (unsigned) -> borrow 0; else tentative 1
         csel    x8, x8, x11, eq        // lr == lb -> borrow in; else tentative
         add     x6, x6, #1
         b       .Lsubip_main
@@ -419,7 +419,7 @@ SYM(bn_divmod):                        // x0 = a, x1 = b (b != 0) -> x0 = q, x1 
         sub     x11, x9, x8            // lr - borrow in
         str     x11, [x4, x6, lsl #3]
         cmp     x9, x8
-        csel    x8, x7, xzr, lt        // lr < borrow in -> borrow 1
+        csel    x8, x7, xzr, lo        // lr < borrow in (unsigned) -> borrow 1
         add     x6, x6, #1
         b       .Lsubip_tail
 .Lsubip_done:

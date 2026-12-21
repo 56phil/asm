@@ -101,6 +101,17 @@ clang -o bignum/prime bignum/bignum.S bignum/prime.S
 ./bignum/prime 2147483647     # prime
 ```
 
+The `bignum/mr.S` demo is a fast Miller-Rabin primality test (12 fixed bases,
+first primes 2..37 — deterministic below 3.3e24, i.e. all 64-bit inputs;
+probabilistic above). It runs in O(k·log³n) modular operations via `bn_mul`
+and `bn_divmod`, versus trial division's O(√n):
+
+```sh
+clang -o bignum/mr bignum/bignum.S bignum/mr.S
+./bignum/mr 18446744073709551557     # prime
+./bignum/mr 18446744073709551615     # composite
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
