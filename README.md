@@ -85,6 +85,13 @@ clang -o bignum/fibonacci bignum/bignum.S bignum/fibonacci.S
 ./bignum/fibonacci
 ```
 
+The `bignum/fibn.S` demo prints the n-th Fibonacci number, n read from argv[1]:
+
+```sh
+clang -o bignum/fibn bignum/bignum.S bignum/fibn.S
+./bignum/fibn 100        # 354224848179261915075
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
