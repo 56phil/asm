@@ -129,6 +129,14 @@ clang -o bignum/binom bignum/bignum.S bignum/binom.S
 ./bignum/binom 52 5       # 2598960
 ```
 
+The `bignum/factor.S` demo prints the prime factors of its argument (one per
+line, ascending), by trial division (strip 2s, then odd `d` while `d*d <= n`):
+
+```sh
+clang -o bignum/factor bignum/bignum.S bignum/factor.S
+./bignum/factor 600851475143    # 71 839 1471 6857
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
