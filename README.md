@@ -148,6 +148,18 @@ clang -o bignum/rho bignum/bignum.S bignum/rho.S
 ./bignum/rho 1000000016000000063                         # 1000000007 1000000009
 ```
 
+The `bignum/pf.S` demo prints a compact factorization in the same form as the
+Forth `factor.fs`: the input, `=`, then factors ascending with repeated primes
+grouped as `p^e` (exponent omitted when 1). It uses the same Miller-Rabin +
+Pollard's rho engine as `rho.S`:
+
+```sh
+clang -o bignum/pf bignum/bignum.S bignum/pf.S
+./bignum/pf 100                      # 100 = 2^2 * 5^2
+./bignum/pf 600851475143             # 600851475143 = 71 * 839 * 1471 * 6857
+./bignum/pf 1000000016000000063      # 1000000016000000063 = 1000000007 * 1000000009
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
