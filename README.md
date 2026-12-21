@@ -77,6 +77,14 @@ clang -o bignum/factorial bignum/bignum.S bignum/factorial.S
 ./bignum/factorial
 ```
 
+The `bignum/fibonacci.S` demo prints the first 100 Fibonacci numbers (F0..F99)
+using repeated `bn_add`:
+
+```sh
+clang -o bignum/fibonacci bignum/bignum.S bignum/fibonacci.S
+./bignum/fibonacci
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
