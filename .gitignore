@@ -5,3 +5,4 @@
 # Extensionless executables produced by as/ld
 /hello
 /linux-hello
+/bignum/bignum_test

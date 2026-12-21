@@ -44,6 +44,31 @@ limactl start --name=linux-arm64 --mount-only '~:w'
 limactl shell linux-arm64    # $HOME is mounted at the same path inside
 ```
 
+## Bignum toolbox
+
+`bignum/bignum.S` is an arbitrary-precision unsigned integer library in AArch64
+assembly, depending only on libc `malloc`/`free`. A single source builds on both
+macOS (Mach-O) and Linux (ELF) through the `SYM` symbol-prefix macro.
+
+Numbers are heap blocks of little-endian 64-bit limbs, kept normalized (no
+leading-zero limbs). The API (documented in the file header): `bn_alloc`,
+`bn_free`, `bn_add`, `bn_sub`, `bn_mul`, `bn_divmod`, `bn_cmp`, `bn_to_dec`,
+`bn_from_dec`. Operations are unsigned; subtraction requires `a >= b`, division
+requires a nonzero divisor. Division is schoolbook bitwise long division —
+correct, not fast.
+
+Build and run the test suite (16 checks; exit code = number of failures):
+
+```sh
+# macOS
+clang -o bignum/bignum_test bignum/bignum.S bignum/bignum_test.S
+./bignum/bignum_test
+
+# Linux (aarch64)
+gcc -o bignum/bignum_test bignum/bignum.S bignum/bignum_test.S
+./bignum/bignum_test
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
